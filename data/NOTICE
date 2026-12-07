@@ -1,0 +1,8 @@
+Third-party data attributions
+=============================
+
+This file lists the attributions required by CC BY / CC BY-SA licensed data used to
+train or evaluate docmodel. Add an entry when a dataset's licence_verified becomes true
+in data/sources.yaml and it requires attribution.
+
+(No entries yet: no dataset has been downloaded.)

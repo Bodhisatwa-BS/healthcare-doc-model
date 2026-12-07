@@ -1,0 +1,176 @@
+# Dataset licence + provenance registry. Source of truth for what may be downloaded and
+# how it may be used. Checked by tests/data/test_sources_registry.py (`make data-check`).
+#
+# Rules (docs/DATA.md):
+#   - licence_verified: true only after reading the licence on the dataset's OWN page.
+#   - Do not download (no sha256) until licence_verified is true.
+#   - use: train | warmup | seed-values | eval-only | reference | excluded
+#   - Only CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0, Apache-2.0, MIT, US-Gov-Public may be
+#     used for train / warmup. CC BY-NC is eval-only at most.
+#   - Licences below come from search listings and are NOT yet verified (Dec 2026).
+
+datasets:
+  - id: D1
+    name: Noisy Medical Document Images
+    url: https://www.kaggle.com/datasets/devp1866/noisy-medical-document-images-ocr
+    licence: CC-BY-SA-4.0
+    licence_verified: false
+    use: train
+    notes: 500 hospital bills + 500 discharge summaries, JSON labels. EOB/remit-style training + external test slice.
+    version: null
+    downloaded: null
+    sha256: null
+
+  - id: D2
+    name: Synthea FHIR ExplanationOfBenefit
+    url: https://github.com/synthetichealth/synthea
+    licence: Apache-2.0
+    licence_verified: false
+    use: seed-values
+    notes: Synthetic EOB records (NDJSON). CSIRO mirror on data.gov.au.
+    version: null
+    downloaded: null
+    sha256: null
+
+  - id: D3
+    name: CMS Blue Button 2.0 synthetic data
+    url: https://bluebutton.cms.gov/data/understanding-the-data
+    licence: US-Gov-Public
+    licence_verified: false
+    use: seed-values
+    notes: 10,000 synthetic Medicare enrollees, EOBs in FHIR.
+    version: null
+    downloaded: null
+    sha256: null
+
+  - id: D4
+    name: CMS synthetic Medicare claims (RIF files)
+    url: https://data.cms.gov/
+    licence: US-Gov-Public
+    licence_verified: false
+    use: seed-values
+    notes: Synthetic enrollment, FFS claims, drug event files.
+    version: null
+    downloaded: null
+    sha256: null
+
+  - id: D5
+    name: Kaggle health insurance claims tables
+    url: https://www.kaggle.com/datasets/yash9439/health-insurance-claims
+    licence: check
+    licence_verified: false
+    use: seed-values
+    notes: Also lakshmijetty/healthcare-claims-dataset. Synthetic tabular claims.
+    version: null
+    downloaded: null
+    sha256: null
+
+  - id: D6
+    name: X12 835 examples + CMS 835 flat-file layout
+    url: https://x12.org/examples/005010x221/example-1-dollars-and-data-sent-separately
+    licence: reference
+    licence_verified: false
+    use: reference
+    notes: Remit layout and CARC/adjustment structure. Templates only; no content copied.
+    version: null
+    downloaded: null
+    sha256: null
+
+  - id: D7
+    name: CMS-1500 sample pack
+    url: https://gritworks.ai/resources/free-datasets/insurance
+    licence: check
+    licence_verified: false
+    use: eval-only
+    notes: 10 PDFs (clean + messy). Too small to train on.
+    version: null
+    downloaded: null
+    sha256: null
+
+  - id: D8
+    name: FUNSD
+    url: https://guillaumejaume.github.io/FUNSD/
+    licence: check
+    licence_verified: false
+    use: warmup
+    notes: 199 noisy scanned forms with boxes and entity links. Research licence suspected.
+    version: null
+    downloaded: null
+    sha256: null
+
+  - id: D9
+    name: SROIE v2
+    url: https://www.kaggle.com/datasets/urbikn/sroie-datasetv2
+    licence: check
+    licence_verified: false
+    use: warmup
+    notes: 973 scanned receipts with key values.
+    version: null
+    downloaded: null
+    sha256: null
+
+  - id: D10
+    name: CORD
+    url: https://github.com/clovaai/cord
+    licence: check
+    licence_verified: false
+    use: warmup
+    notes: 1,000 receipts with line items.
+    version: null
+    downloaded: null
+    sha256: null
+
+  - id: D11
+    name: High-Quality Invoice Images for OCR
+    url: https://www.kaggle.com/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr
+    licence: check
+    licence_verified: false
+    use: warmup
+    notes: About 1,489 annotated invoices.
+    version: null
+    downloaded: null
+    sha256: null
+
+  - id: D12
+    name: Scanned Images Dataset for OCR and VLM finetuning
+    url: https://www.kaggle.com/datasets/suvroo/scanned-images-dataset-for-ocr-and-vlm-finetuning
+    licence: check
+    licence_verified: false
+    use: warmup
+    notes: Scanned documents across 10 categories.
+    version: null
+    downloaded: null
+    sha256: null
+
+  - id: D13
+    name: RVL-CDIP
+    url: https://huggingface.co/datasets/aharley/rvl_cdip
+    licence: other-research
+    licence_verified: false
+    use: eval-only
+    notes: 400k document images, 16 classes. Optional doc-type pretraining / noise backgrounds once licence is cleared.
+    version: null
+    downloaded: null
+    sha256: null
+
+  - id: D14
+    name: Medical Transcriptions (mtsamples)
+    url: https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions
+    licence: CC0-1.0
+    licence_verified: false
+    use: excluded
+    notes: BLOCKED pending lead approval (may derive from de-identified real reports). Change use only after sign-off is recorded in docs/ROADMAP.md.
+    version: null
+    downloaded: null
+    sha256: null
+
+  - id: D15
+    name: TRACE (ABA programs and sessions)
+    url: https://huggingface.co/datasets/PomboLabs/TRACE
+    licence: CC-BY-NC-4.0
+    licence_verified: false
+    use: eval-only
+    notes: Non-commercial. ABA wording reference and internal evaluation only. Never in a training split.
+    version: null
+    downloaded: null
+    sha256: null

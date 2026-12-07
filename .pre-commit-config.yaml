@@ -1,0 +1,40 @@
+# Install once with `make hooks`. Runs on every commit.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: ["--maxkb=1024"] # datasets and weights belong in S3, not git
+      - id: no-commit-to-branch
+        args: ["--branch", "main"]
+
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types: [python]
+      - id: mypy
+        name: mypy
+        entry: uv run mypy
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: no-data-in-git
+        name: block raw/processed data and model weights
+        entry: "Data and weights go to private S3, not git (see docs/DATA.md)."
+        language: fail
+        files: '^(data/(raw|generated|processed|notes)/|.*\.(safetensors|gguf|pt|bin|onnx)$)'

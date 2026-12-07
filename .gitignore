@@ -1,0 +1,72 @@
+# ---- Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# ---- Secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kaggle.json
+.aws/
+
+# ---- Data: only metadata is versioned (sources.yaml, NOTICE, README).
+# Raw downloads, generated PDFs and processed sets live in private S3.
+data/raw/
+data/generated/
+data/processed/
+data/notes/
+data/manifest.json
+data/review_corrections/
+
+# ---- Models, experiments, outputs
+models/
+checkpoints/
+adapters/
+mlruns/
+mlartifacts/
+wandb/
+outputs/
+reports/benchmark/*.pdf
+*.safetensors
+*.bin
+*.gguf
+*.pt
+*.onnx
+
+# ---- Notebooks: strip outputs before commit (may contain document text)
+.ipynb_checkpoints/
+
+# ---- Terraform
+infra/**/.terraform/
+infra/**/*.tfstate
+infra/**/*.tfstate.*
+infra/**/*.tfvars
+!infra/**/example.tfvars
+infra/**/.terraform.lock.hcl.bak
+
+# ---- Node / Next.js
+ui/node_modules/
+ui/.next/
+ui/out/
+
+# ---- OS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# ---- Claude Code personal files
+.claude/settings.local.json
+CLAUDE.local.md
